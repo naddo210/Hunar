@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { STUDIO_CONTACT } from '../constants/studioContact';
+import { SITE_URL, STUDIO_CONTACT } from '../constants/studioContact';
 
 export default function SEO({
   title = 'HUNAR Creative Studio — Bespoke Art, Branding & Digital Production',
@@ -9,16 +9,21 @@ export default function SEO({
   schema,
   ogType = 'website',
   ogImage = '/og-image.jpg',
+  noindex = false,
 }) {
-  const siteUrl = 'https://hunarstudio.com';
-  const fullCanonical = canonicalUrl ? `${siteUrl}${canonicalUrl}` : (typeof window !== 'undefined' ? window.location.href : siteUrl);
+  const siteUrl = SITE_URL;
+  const normalizedCanonical = canonicalUrl ? (canonicalUrl.startsWith('/') ? canonicalUrl : `/${canonicalUrl}`) : null;
+  const fullCanonical = normalizedCanonical
+    ? `${siteUrl}${normalizedCanonical}`
+    : (typeof window !== 'undefined' ? `${siteUrl}${window.location.pathname}` : `${siteUrl}/`);
+  const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 
   const defaultOrgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: STUDIO_CONTACT.studioName,
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/favicon.svg`,
     telephone: STUDIO_CONTACT.phoneDisplay,
     email: STUDIO_CONTACT.email,
     address: {
@@ -39,6 +44,7 @@ export default function SEO({
       {/* Primary Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
+      <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
       <link rel="canonical" href={fullCanonical} />
 
       {/* Open Graph / Facebook */}
@@ -46,18 +52,20 @@ export default function SEO({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullCanonical} />
-      <meta property="og:image" content={ogImage} />
+      <meta property="og:image" content={fullOgImage} />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={fullOgImage} />
 
       {/* Structured Data */}
-      <script type="application/ld+json">
-        {JSON.stringify(schema || defaultOrgSchema)}
-      </script>
+      {!noindex && (
+        <script type="application/ld+json">
+          {JSON.stringify(schema || defaultOrgSchema)}
+        </script>
+      )}
     </Helmet>
   );
 }

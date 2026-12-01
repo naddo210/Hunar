@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { buildServiceSchema } from '../../constants/studioContact';
 import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { DIVISIONS, SUB_SERVICES } from '../../data/servicesCatalogue';
@@ -27,18 +28,10 @@ export default function SubServiceTemplate() {
   }
 
   // Schema.org Structured Data
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
+  const serviceSchema = buildServiceSchema({
     serviceType: serviceData.title,
-    provider: {
-      '@type': 'Organization',
-      name: 'HUNAR Creative Studio',
-      url: 'https://hunarstudio.com',
-    },
-    areaServed: 'Worldwide',
     description: serviceData.metaDescription,
-  };
+  });
 
   const faqSchema = serviceData.faqs && serviceData.faqs.length > 0 ? {
     '@context': 'https://schema.org',

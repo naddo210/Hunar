@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { buildServiceSchema } from '../../constants/studioContact';
 import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
@@ -38,18 +39,10 @@ const GALLERY = [
 ];
 
 export default function ArtProductsService() {
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
+  const serviceSchema = buildServiceSchema({
     serviceType: 'Original Art & Art Products',
-    provider: {
-      '@type': 'Organization',
-      name: 'HUNAR Creative Studio',
-      url: 'https://hunarstudio.com',
-    },
-    areaServed: 'Worldwide',
     description: 'A curated selection of original and made-for-sale creative pieces, fine art prints, sculptures, and resin objects.',
-  };
+  });
 
   const subServiceItems = SUB_KEYS.map((k) => SUB_SERVICES[k]).filter(Boolean);
 

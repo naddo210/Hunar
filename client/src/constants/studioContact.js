@@ -1,6 +1,13 @@
 /**
- * Centralized HUNAR Creative Studio contact, WhatsApp, Instagram, and Mumbai address info.
+ * Centralized HUNAR Creative Studio site URL, contact, WhatsApp, Instagram, and Mumbai address info.
  */
+export const DEFAULT_SITE_URL = 'https://hunar-omega.vercel.app';
+
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL ||
+  (typeof window !== 'undefined' ? window.location.origin : DEFAULT_SITE_URL)
+).replace(/\/+$/, '');
+
 export const STUDIO_CONTACT = {
   studioName: 'HUNAR Creative Studio',
   city: 'Mumbai',
@@ -16,3 +23,18 @@ export const STUDIO_CONTACT = {
   instagramHandle: '@your_hunar_studio',
   instagramUrl: 'https://www.instagram.com/your_hunar_studio/',
 };
+
+export function buildServiceSchema({ serviceType, description }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType,
+    provider: {
+      '@type': 'Organization',
+      name: STUDIO_CONTACT.studioName,
+      url: SITE_URL,
+    },
+    areaServed: 'Worldwide',
+    description,
+  };
+}

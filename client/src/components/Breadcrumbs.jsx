@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { SITE_URL } from '../constants/studioContact';
 
 export default function Breadcrumbs({ items = [] }) {
   if (!items || items.length === 0) return null;
@@ -13,13 +14,13 @@ export default function Breadcrumbs({ items = [] }) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://hunarstudio.com/',
+        item: `${SITE_URL}/`,
       },
       ...items.map((item, index) => ({
         '@type': 'ListItem',
         position: index + 2,
         name: item.label,
-        item: `https://hunarstudio.com${item.href || ''}`,
+        item: `${SITE_URL}${item.href || ''}`,
       })),
     ],
   };

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AgencyHero from '../components/AgencyHero';
+import { SITE_URL } from '../constants/studioContact';
 import { 
   ArrowUpRight, 
   Search, 
@@ -225,12 +226,12 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'HUNAR Creative Studio',
-    url: 'https://hunarstudio.com',
+    url: SITE_URL,
     description: 'HUNAR Creative Studio is an interdisciplinary creative atelier specializing in bespoke fine art, resin art, commercial glass painting, branding, theatrical stage sets, and digital platforms.',
     publisher: {
       '@type': 'Organization',
       name: 'HUNAR Creative Studio',
-      url: 'https://hunarstudio.com',
+      url: SITE_URL,
     },
   };
 

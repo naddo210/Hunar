@@ -2,7 +2,7 @@ import React from 'react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import EnquiryForm from '../components/EnquiryForm';
-import { STUDIO_CONTACT } from '../constants/studioContact';
+import { SITE_URL, STUDIO_CONTACT } from '../constants/studioContact';
 import { Mail, Phone, MapPin, Clock, MessageCircle, Instagram, ArrowUpRight } from 'lucide-react';
 
 export default function Contact() {
@@ -10,7 +10,7 @@ export default function Contact() {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: `Contact ${STUDIO_CONTACT.studioName}`,
-    url: 'https://hunarstudio.com/contact',
+    url: `${SITE_URL}/contact`,
     description: 'Get in touch with the creative directors at HUNAR Creative Studio in Mumbai for fine art commissions, brand systems, and web projects.',
     mainEntity: {
       '@type': 'LocalBusiness',

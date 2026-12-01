@@ -24,9 +24,10 @@ async function generate() {
     ...Object.values(SUB_SERVICES).map(s => `/services/${s.division}/${s.slug}`)
   ];
 
+  const siteUrl = (process.env.SITE_URL || 'https://hunar-omega.vercel.app').replace(/\/+$/, '');
   const now = new Date().toISOString().split('T')[0];
   const urls = routes.map(r => `  <url>
-    <loc>https://hunarstudio.com${r}</loc>
+    <loc>${siteUrl}${r || '/'}</loc>
     <lastmod>${now}</lastmod>
     <changefreq>${r === '' ? 'daily' : 'weekly'}</changefreq>
     <priority>${r === '' ? '1.0' : r.startsWith('/services') ? '0.9' : '0.8'}</priority>

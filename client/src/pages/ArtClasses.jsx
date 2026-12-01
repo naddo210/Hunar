@@ -1,6 +1,7 @@
 import React from 'react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/studioContact';
 import EnquiryForm from '../components/EnquiryForm';
 import { Clock, ShieldAlert } from 'lucide-react';
 
@@ -13,7 +14,7 @@ export default function ArtClasses() {
     provider: {
       '@type': 'Organization',
       name: 'HUNAR Creative Studio',
-      url: 'https://hunarstudio.com',
+      url: SITE_URL,
     },
   };
 

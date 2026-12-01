@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/studioContact';
 import { DIVISIONS, SUB_SERVICES } from '../data/servicesCatalogue';
 import { ArrowUpRight, Search, Sparkles, Check } from 'lucide-react';
 
@@ -96,12 +97,12 @@ export default function Services() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'HUNAR Creative Studio Divisions',
-    url: 'https://hunarstudio.com/services',
+    url: `${SITE_URL}/services`,
     itemListElement: divisionsList.map((s, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: s.title,
-      url: `https://hunarstudio.com${s.path}`,
+      url: `${SITE_URL}${s.path}`,
     })),
   };
 

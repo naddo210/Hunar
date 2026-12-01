@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { buildServiceSchema } from '../../constants/studioContact';
 import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
@@ -71,18 +72,10 @@ const GALLERY = [
 ];
 
 export default function BrandingService() {
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
+  const serviceSchema = buildServiceSchema({
     serviceType: 'Branding & Visual Identity',
-    provider: {
-      '@type': 'Organization',
-      name: 'HUNAR Creative Studio',
-      url: 'https://hunarstudio.com',
-    },
-    areaServed: 'Worldwide',
     description: 'Visual systems that help a business present itself consistently across digital and physical touchpoints with typographic rigor.',
-  };
+  });
 
   const subServiceItems = SUB_KEYS.map((k) => SUB_SERVICES[k]).filter(Boolean);
 

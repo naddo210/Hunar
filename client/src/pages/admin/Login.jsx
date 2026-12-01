@@ -79,6 +79,7 @@ export default function AdminLogin() {
       <SEO
         title={mode === 'forgot' ? 'Reset Studio Password — HUNAR Creative Studio' : 'Admin Portal Sign-In — HUNAR Creative Studio'}
         description="Restricted administrative access for HUNAR Creative Studio directors."
+        noindex
       />
 
       <section className="min-h-[80vh] flex items-center justify-center py-20 px-4 bg-cream">

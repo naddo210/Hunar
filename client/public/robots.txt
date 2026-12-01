@@ -3,5 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://hunarstudio.com/sitemap.xml
-
+Sitemap: https://hunar-omega.vercel.app/sitemap.xml

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/studioContact';
 import { ArrowUpRight, Eye, X } from 'lucide-react';
 import { REAL_PORTFOLIO_ITEMS } from '../data/realPortfolioData';
 
@@ -26,7 +27,7 @@ export default function Portfolio() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'HUNAR Creative Studio Portfolio',
-    url: 'https://hunarstudio.com/portfolio',
+    url: `${SITE_URL}/portfolio`,
     description: 'Curated archive of authentic advertising campaigns, brand identity systems, fine art commissions, hand-painted portraits, architectural murals, glass art, stage designs, and high-performance websites by HUNAR Creative Studio.',
   };
 

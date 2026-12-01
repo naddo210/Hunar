@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/studioContact';
 import { ArrowUpRight, Compass, Sparkles, Shield, HeartHandshake } from 'lucide-react';
 
 export default function About() {
@@ -9,7 +10,7 @@ export default function About() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'About HUNAR Creative Studio',
-    url: 'https://hunarstudio.com/about',
+    url: `${SITE_URL}/about`,
     description: 'Learn about the philosophy, craftsmanship, and multidisciplinary artists behind HUNAR Creative Studio.',
   };
 

@@ -284,6 +284,7 @@ export default function AdminDashboard() {
       <SEO
         title="CRM & Lead Management — HUNAR Studio Admin"
         description="Protected administrative CRM dashboard for managing studio commissions and tracking attribution."
+        noindex
       />
 
       <div className="min-h-screen bg-cream pb-20">
