@@ -1,3 +1,25 @@
+# AI Search & Citation Crawlers (allows HUNAR services to surface in AI search answers)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Standard Search Engines & All Other Crawlers
 User-agent: *
 Allow: /
 Disallow: /admin
