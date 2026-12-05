@@ -20,16 +20,17 @@ export default function Breadcrumbs({ items = [] }) {
         '@type': 'ListItem',
         position: index + 2,
         name: item.label,
-        item: `${SITE_URL}${item.href || ''}`,
+        ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
       })),
     ],
   };
 
   return (
     <nav aria-label="Breadcrumb" className="py-4 text-xs text-charcoal/60 font-sans">
-      <script type="application/ld+json">
-        {JSON.stringify(breadcrumbSchema)}
-      </script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <ol className="flex items-center flex-wrap gap-2">
         <li>
           <Link to="/" className="hover:text-emerald transition font-medium">
