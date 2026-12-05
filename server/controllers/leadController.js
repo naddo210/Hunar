@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const validator = require('validator');
 const Lead = require('../models/Lead');
 const { classifyDevice } = require('../utils/deviceDetector');
@@ -244,4 +245,115 @@ const submitLead = async (req, res, next) => {
   }
 };
 
-module.exports = { submitLead };
+const IDENTITY_COLUMN_IDS = new Set([
+  'FULL_NAME', 'FIRST_NAME', 'LAST_NAME', 'EMAIL', 'WORK_EMAIL', 'PHONE_NUMBER', 'WORK_PHONE', 'COMPANY_NAME',
+]);
+
+/**
+ * Verify shared secret in constant time so webhook fails closed when unconfigured or mismatched.
+ */
+const isValidGoogleKey = (incoming, expected) => {
+  if (!incoming || !expected || typeof incoming !== 'string') return false;
+  const a = Buffer.from(incoming);
+  const b = Buffer.from(expected);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+/**
+ * Receive Google Ads Lead Form Webhook POST payloads and save directly into HUNAR CRM.
+ */
+const receiveGoogleAdsWebhook = async (req, res, next) => {
+  try {
+    const {
+      lead_id,
+      user_column_data = [],
+      form_id,
+      campaign_id,
+      google_key,
+      is_test,
+      gcl_id,
+      adgroup_id,
+      creative_id,
+    } = req.body || {};
+
+    if (!isValidGoogleKey(google_key, process.env.GOOGLE_ADS_WEBHOOK_KEY)) {
+      return res.status(401).json({ success: false, message: 'Invalid Google Ads webhook key' });
+    }
+
+    const externalId = lead_id ? String(lead_id).trim() : '';
+    if (externalId) {
+      const existing = await Lead.findOne({ externalLeadId: externalId });
+      if (existing) {
+        return res.status(200).json({ success: true, leadNumber: existing.leadNumber, duplicate: true });
+      }
+    }
+
+    const cols = {};
+    const extraAnswers = [];
+    if (Array.isArray(user_column_data)) {
+      for (const item of user_column_data) {
+        const id = String(item?.column_id || '').trim().toUpperCase();
+        const val = String(item?.string_value || '').trim();
+        if (!val) continue;
+        if (id) cols[id] = val;
+        if (!IDENTITY_COLUMN_IDS.has(id)) {
+          extraAnswers.push(`${item?.column_name || id || 'Question'}: ${val}`);
+        }
+      }
+    }
+
+    const rawName = cols.FULL_NAME || `${cols.FIRST_NAME || ''} ${cols.LAST_NAME || ''}`.trim() || 'Google Ads Lead';
+    const rawEmail = cols.EMAIL || cols.WORK_EMAIL || '';
+    const cleanEmail = validator.isEmail(rawEmail)
+      ? rawEmail.toLowerCase()
+      : `gads-${externalId || Date.now()}@lead.hunarstudio.com`;
+    const cleanPhone = validator.escape(cols.PHONE_NUMBER || cols.WORK_PHONE || '');
+    const cleanOrg = validator.escape(cols.COMPANY_NAME || '');
+
+    const metaParts = [
+      is_test ? '[TEST LEAD]' : 'Google Ads Lead Form Submission',
+      campaign_id ? `Campaign: ${campaign_id}` : '',
+      adgroup_id ? `AdGroup: ${adgroup_id}` : '',
+      creative_id ? `Creative: ${creative_id}` : '',
+      ...extraAnswers,
+    ].filter(Boolean);
+
+    const gclid = gcl_id ? String(gcl_id).trim() : '';
+    const campaignIdStr = campaign_id ? String(campaign_id).trim() : '';
+    const attribution = {
+      referrer: 'https://ads.google.com',
+      trafficCategory: 'Paid Campaign',
+      utm: { source: 'google', medium: 'cpc', campaignId: campaignIdStr },
+      clickIds: { gclid },
+      network: 'Google Ads Lead Form',
+      timestamp: new Date(),
+    };
+
+    const newLead = await Lead.create({
+      ...(externalId && { externalLeadId: externalId }),
+      fullName: validator.escape(rawName),
+      email: cleanEmail,
+      phone: cleanPhone,
+      organization: cleanOrg,
+      serviceCategory: 'general',
+      projectDescription: validator.escape(metaParts.join(' | ')),
+      formId: `google_ads_${form_id || 'default'}`,
+      submittedFromPage: '/google-ads-lead-form',
+      visitor: { type: 'new', device: 'other' },
+      firstTouch: { landingPage: '/google-ads-lead-form', ...attribution },
+      lastTouch: { page: '/google-ads-lead-form', ...attribution },
+      consent: {
+        consentToContact: true,
+        cookiePreferences: { essential: true, analytics: true, marketing: true },
+        timestamp: new Date(),
+      },
+      status: 'New',
+    });
+
+    return res.status(200).json({ success: true, leadNumber: newLead.leadNumber });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { submitLead, receiveGoogleAdsWebhook };

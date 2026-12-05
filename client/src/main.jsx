@@ -7,7 +7,8 @@ import { AttributionProvider } from './context/AttributionContext';
 import App from './App';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const appTree = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
@@ -21,3 +22,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 );
 
+if (rootEl.hasChildNodes()) {
+  ReactDOM.hydrateRoot(rootEl, appTree);
+} else {
+  ReactDOM.createRoot(rootEl).render(appTree);
+}

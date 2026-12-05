@@ -389,6 +389,63 @@ async function runTests() {
     assert(false, `Admin CRM test error: ${err.message}`);
   }
 
+  // 15. Google Ads Lead Form Webhook Integration
+  console.log('\n--- 15. Google Ads Lead Form Webhook ---');
+  try {
+    await Lead.deleteMany({ externalLeadId: 'gads-e2e-lead-001' });
+    process.env.GOOGLE_ADS_WEBHOOK_KEY = process.env.GOOGLE_ADS_WEBHOOK_KEY || 'test_gads_webhook_key_123';
+    const gadsPayload = {
+      lead_id: 'gads-e2e-lead-001',
+      api_version: '1.0',
+      form_id: 99887766,
+      campaign_id: 123456789,
+      gcl_id: 'EAIaIQobChMI-test-gclid',
+      is_test: true,
+      google_key: process.env.GOOGLE_ADS_WEBHOOK_KEY,
+      user_column_data: [
+        { column_id: 'FULL_NAME', column_name: 'Full Name', string_value: 'Zoya Khan' },
+        { column_id: 'EMAIL', column_name: 'User Email', string_value: 'zoya.test@example.com' },
+        { column_id: 'PHONE_NUMBER', column_name: 'User Phone', string_value: '+91 98200 12345' },
+        { column_id: 'COMPANY_NAME', column_name: 'Company Name', string_value: 'Khan Interiors' },
+        { column_id: 'CUSTOM_BUDGET', column_name: 'Estimated Budget', string_value: '2L-5L' },
+      ],
+    };
+
+    const badWebhookRes = await fetch(`${BASE_URL}/api/leads/google-ads-webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...gadsPayload, google_key: 'wrong_key' }),
+    });
+    assert(badWebhookRes.status === 401, 'Google Ads webhook rejects invalid google_key with 401');
+
+    const okWebhookRes = await fetch(`${BASE_URL}/api/leads/google-ads-webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(gadsPayload),
+    });
+    const okWebhookData = await okWebhookRes.json();
+    const savedGadsLead = await Lead.findOne({ externalLeadId: 'gads-e2e-lead-001' });
+    assert(
+      okWebhookRes.status === 200 &&
+        okWebhookData.success &&
+        savedGadsLead &&
+        savedGadsLead.firstTouch?.trafficCategory === 'Paid Campaign' &&
+        savedGadsLead.firstTouch?.clickIds?.gclid === 'EAIaIQobChMI-test-gclid',
+      'Google Ads webhook creates CRM lead with Paid Campaign & gclid attribution'
+    );
+
+    const dupWebhookRes = await fetch(`${BASE_URL}/api/leads/google-ads-webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(gadsPayload),
+    });
+    const dupWebhookData = await dupWebhookRes.json();
+    assert(dupWebhookRes.status === 200 && dupWebhookData.duplicate === true, 'Duplicate Google Ads lead_id returns 200 without creating duplicate');
+    await Lead.deleteMany({ externalLeadId: 'gads-e2e-lead-001' });
+  } catch (err) {
+    assert(false, `Google Ads webhook test error: ${err.message}`);
+  }
+
   console.log('\n======================================================');
   console.log(` RESULTS: ${passed} PASSED, ${failed} FAILED`);
   console.log('======================================================\n');

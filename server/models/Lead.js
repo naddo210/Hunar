@@ -8,6 +8,11 @@ const leadSchema = new mongoose.Schema(
       unique: true,
       index: true,
     },
+    externalLeadId: {
+      type: String,
+      trim: true,
+      index: { unique: true, sparse: true },
+    },
     fullName: {
       type: String,
       required: [true, 'Full name is required'],

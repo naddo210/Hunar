@@ -240,6 +240,7 @@ export default function Home() {
       <SEO
         title="HUNAR Creative Studio — Fine Art, Branding, Glass Painting, Resin & Stage Design"
         description="HUNAR is an interdisciplinary creative atelier crafting bespoke fine art, luxury brand identity, commercial glass painting, resin art, theatrical stages, and digital engineering. 95+ authentic works."
+        canonicalUrl="/"
         schema={homeSchema}
       />
 

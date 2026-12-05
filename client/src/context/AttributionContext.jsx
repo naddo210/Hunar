@@ -7,20 +7,22 @@ const AttributionContext = createContext(null);
 export const AttributionProvider = ({ children }) => {
   const location = useLocation();
   const [attribution, setAttribution] = useState(null);
-  const [cookieConsent, setCookieConsent] = useState(() => {
+  const [cookieConsent, setCookieConsent] = useState({
+    answered: false,
+    essential: true,
+    analytics: false,
+    marketing: false,
+  });
+
+  // Load saved consent after mount so SSR and initial client render match identically
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('_hunar_consent');
-      if (saved) return JSON.parse(saved);
+      if (saved) setCookieConsent(JSON.parse(saved));
     } catch {
       // fallback
     }
-    return {
-      answered: false,
-      essential: true,
-      analytics: false,
-      marketing: false,
-    };
-  });
+  }, []);
 
   // Re-run tracking when URL path or query params change
   useEffect(() => {

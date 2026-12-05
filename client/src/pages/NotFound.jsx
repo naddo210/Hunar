@@ -9,6 +9,7 @@ export default function NotFound() {
       <SEO
         title="404 — Page Not Found | HUNAR Creative Studio"
         description="The requested page could not be located in our studio archive."
+        noindex
       />
 
       <section className="min-h-[70vh] flex items-center justify-center py-24 bg-cream px-4">

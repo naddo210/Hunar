@@ -57,6 +57,7 @@ export default function SubServiceTemplate() {
         title={serviceData.metaTitle}
         description={serviceData.metaDescription}
         canonicalUrl={`/services/${division}/${subService}`}
+        ogImage={serviceData.heroImage}
         schema={[serviceSchema, ...(faqSchema ? [faqSchema] : [])]}
       />
 

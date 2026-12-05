@@ -181,7 +181,7 @@ export default function AgencyHero() {
                 <img
                   src="/portfolio/brand-identity/saga-ratna/sagar-ratna-brand-identity-concept-cover.webp"
                   alt="Sagar Ratna restaurant brand identity manual and corporate visual system by HUNAR Studio"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">

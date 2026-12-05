@@ -1,15 +1,25 @@
 {
   "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
   "buildCommand": "npm run build:client",
   "outputDirectory": "client/dist",
+  "redirects": [
+    {
+      "source": "/services/branding",
+      "destination": "/services/branding-design",
+      "permanent": true
+    },
+    {
+      "source": "/services/murals",
+      "destination": "/services/murals-commercial-art",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "https://hunar-aa1o.onrender.com/api/$1"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
     }
   ]
 }

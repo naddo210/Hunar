@@ -24,11 +24,12 @@ app.use(helmet({
   contentSecurityPolicy: process.env.NODE_ENV === 'production' ? {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://*.googleadservices.com', 'https://*.google-analytics.com'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
       imgSrc: ["'self'", 'data:', 'https:', 'blob:'],
-      connectSrc: ["'self'", CLIENT_URL, 'https://hunar-omega.vercel.app', 'https://*.onrender.com', 'https://*.vercel.app'],
+      frameSrc: ["'self'", 'https://www.googletagmanager.com'],
+      connectSrc: ["'self'", CLIENT_URL, 'https://hunar-omega.vercel.app', 'https://*.onrender.com', 'https://*.vercel.app', 'https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://*.googleadservices.com'],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: [],
     },
@@ -269,10 +270,11 @@ const path = require('path');
 const clientDistPath = path.join(__dirname, '../client/dist');
 app.use(express.static(clientDistPath));
 
-// Fallback all non-API routes to index.html for client routing
+// Return 404 status with prerendered 404.html for unmatched non-API routes
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api')) return next();
-  res.sendFile(path.join(clientDistPath, 'index.html'), (err) => {
+  const notFoundPath = path.join(clientDistPath, '404.html');
+  res.status(404).sendFile(notFoundPath, (err) => {
     if (err) next();
   });
 });

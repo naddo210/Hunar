@@ -45,9 +45,10 @@ export default function SEO({
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
-      <link rel="canonical" href={fullCanonical} />
+      {!noindex && <link rel="canonical" href={fullCanonical} />}
 
       {/* Open Graph / Facebook */}
+      <meta property="og:site_name" content="HUNAR Creative Studio" />
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
