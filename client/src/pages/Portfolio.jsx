@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { getImageSize } from '../data/imageDimensions';
 import { SITE_URL } from '../constants/studioContact';
 import { ArrowUpRight, Eye, X } from 'lucide-react';
 import { REAL_PORTFOLIO_ITEMS } from '../data/realPortfolioData';
@@ -34,8 +35,8 @@ export default function Portfolio() {
   return (
     <>
       <SEO
-        title="Portfolio & Selected Works — Fine Art, Branding, Murals, Calligraphy & Web | HUNAR"
-        description="Explore 95+ authentic works from HUNAR Creative Studio: national advertising campaigns, brand identity systems, bespoke oil portraits, hand-painted murals, Devanagari calligraphy, glass painting, live body art, stage sets, and custom web apps."
+        title="Portfolio & Selected Works — 98 Atelier Projects | HUNAR"
+        description="Explore 98 authentic works by HUNAR Creative Studio Mumbai across brand identity, commercial murals, glass painting, custom portraits, and full-stack web apps."
         canonicalUrl="/portfolio"
         schema={portfolioSchema}
       />
@@ -88,6 +89,7 @@ export default function Portfolio() {
                     <img
                       src={item.image}
                       alt={item.alt}
+                      {...getImageSize(item.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -177,6 +179,7 @@ export default function Portfolio() {
               <img
                 src={lightboxImage.image}
                 alt={lightboxImage.alt}
+                {...getImageSize(lightboxImage.image)}
                 decoding="async"
                 className="max-h-[75vh] w-auto max-w-full object-contain"
               />

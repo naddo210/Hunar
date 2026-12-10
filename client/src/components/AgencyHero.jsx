@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Sparkles, Globe, Compass, Eye, ShieldCheck, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Globe, ChevronDown } from 'lucide-react';
+
+import { getImageSize } from '../data/imageDimensions';
 
 const DISCIPLINES_TICKER = [
   { id: 'branding', number: '01', label: 'Brand Identity & Systems', path: '/services/branding-design' },
@@ -90,8 +92,8 @@ export default function AgencyHero() {
               </span>
             </div>
 
-            {/* Monumental Headline */}
-            <h1 className="font-serif tracking-tight leading-[0.92] text-charcoal">
+            {/* Monumental Brand Display */}
+            <div className="font-serif tracking-tight leading-[0.92] text-charcoal">
               <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] xl:text-[7.5rem] font-normal text-emerald transition-all">
                 WE MAKE
               </span>
@@ -106,11 +108,14 @@ export default function AgencyHero() {
               <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] xl:text-[7.5rem] font-semibold text-charcoal mt-1 sm:mt-2">
                 MATTER<span className="text-olive">.</span>
               </span>
-            </h1>
+            </div>
 
-            {/* Editorial Manifesto */}
-            <p className="mt-8 text-base sm:text-lg lg:text-xl text-charcoal/80 font-light leading-relaxed max-w-2xl">
-              HUNAR is an independent creative studio where fine art craftsmanship collides with brand architecture, digital flagships, and spatial design. We turn ambitious visions into visual work that makes businesses impossible to ignore.
+            {/* Primary Semantic H1 & Editorial Manifesto */}
+            <h1 className="mt-6 font-serif text-xl sm:text-2xl lg:text-[1.65rem] text-emerald font-medium leading-snug max-w-2xl">
+              Creative Studio in Mumbai for Branding, Commercial Art &amp; Website Design
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-charcoal/80 font-light leading-relaxed max-w-2xl">
+              HUNAR Creative Studio brings together art, branding, digital creativity and website development to create distinctive experiences for businesses and individuals across Mumbai and India.
             </p>
 
             {/* Action CTA Cluster */}
@@ -181,6 +186,7 @@ export default function AgencyHero() {
                 <img
                   src="/portfolio/brand-identity/saga-ratna/sagar-ratna-brand-identity-concept-cover.webp"
                   alt="Sagar Ratna restaurant brand identity manual and corporate visual system by HUNAR Studio"
+                  {...getImageSize('/portfolio/brand-identity/saga-ratna/sagar-ratna-brand-identity-concept-cover.webp')}
                   fetchpriority="high"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -234,7 +240,9 @@ export default function AgencyHero() {
                 <img
                   src="/portfolio/web-design/the-nadeems-gourmet-ordering-web.webp"
                   alt="The Nadeems Gourmet Restaurant Website & Food Ordering Platform"
+                  {...getImageSize('/portfolio/web-design/the-nadeems-gourmet-ordering-web.webp')}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-emerald/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
@@ -277,7 +285,9 @@ export default function AgencyHero() {
                 <img
                   src="/portfolio/murals/staircase-monstera-botanical-mural.webp"
                   alt="Botanical Ascent Staircase Architectural Wall Mural by HUNAR Studio"
+                  {...getImageSize('/portfolio/murals/staircase-monstera-botanical-mural.webp')}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

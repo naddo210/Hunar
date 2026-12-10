@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'resin-art',
@@ -49,8 +50,8 @@ export default function ArtProductsService() {
   return (
     <>
       <SEO
-        title="Original Art & Art Products — Prints, Paintings & Sculptures | HUNAR"
-        description="Explore original paintings, archival museum art prints, resin decorative objects, and sculptures curated by HUNAR Creative Studio."
+        title="Original Art, Prints, Resin & Sculptures Mumbai | HUNAR"
+        description="Explore original paintings, archival museum art prints, handcrafted resin art objects, and sculptures curated in Mumbai by HUNAR Creative Studio."
         canonicalUrl="/services/art-products"
         schema={serviceSchema}
       />
@@ -73,7 +74,7 @@ export default function ArtProductsService() {
                 Original Art & Art Products
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For art lovers, homeowners, and gift shops. A curated selection of original and made-for-sale creative pieces, archival prints, resin objects, and handmade sculptures crafted in our ateliers.
+                For art lovers, homeowners, interior designers, and gift buyers across Mumbai. A curated selection of original and made-for-sale creative pieces, archival prints, custom resin objects, and handmade sculptures crafted in our atelier.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -97,6 +98,7 @@ export default function ArtProductsService() {
                 <img
                   src="/portfolio/installations/flight-of-peace-paper-doves-sculpture.webp"
                   alt="3D paper craft sculpture of white doves perched on branches mounted on textured orange handmade paper"
+                  {...getImageSize('/portfolio/installations/flight-of-peace-paper-doves-sculpture.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -131,6 +133,7 @@ export default function ArtProductsService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

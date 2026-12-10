@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'advertising-campaigns',
@@ -82,8 +83,8 @@ export default function BrandingService() {
   return (
     <>
       <SEO
-        title="Branding & Visual Identity — Logos, Guidelines & Typography | HUNAR"
-        description="Craft a timeless visual identity with HUNAR Creative Studio. Custom logo design, brand guidelines, bespoke calligraphy, stationery, and premium packaging."
+        title="Branding & Visual Identity Agency in Mumbai | HUNAR"
+        description="Craft a distinctive visual identity in Mumbai with HUNAR Creative Studio. Custom logo design, brand guidelines, calligraphy, packaging, and campaign direction."
         canonicalUrl="/services/branding-design"
         schema={serviceSchema}
       />
@@ -106,7 +107,7 @@ export default function BrandingService() {
                 Branding & Visual Identity
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For startups, freelancers, small businesses and established companies. Visual systems that help a business present itself consistently across digital and physical touchpoints, composed with custom calligraphy and typographic rigor.
+                For Mumbai startups, hospitality brands, and established companies. Visual identity systems that help businesses present themselves consistently across digital and physical touchpoints, composed with custom calligraphy, packaging, and typographic rigor.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -130,6 +131,7 @@ export default function BrandingService() {
                 <img
                   src="/portfolio/calligraphy/koshish-harivansh-rai-bachchan-calligraphy.webp"
                   alt="Devanagari calligraphy of poem Koshish by Harivansh Rai Bachchan with illustrated mountain climber"
+                  {...getImageSize('/portfolio/calligraphy/koshish-harivansh-rai-bachchan-calligraphy.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -164,6 +166,7 @@ export default function BrandingService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

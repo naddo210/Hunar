@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { SITE_URL } from '../constants/studioContact';
 import EnquiryForm from '../components/EnquiryForm';
 import { Clock, ShieldAlert } from 'lucide-react';
+import { getImageSize } from '../data/imageDimensions';
 
 export default function ArtClasses() {
   const classesSchema = {
@@ -51,8 +52,8 @@ export default function ArtClasses() {
   return (
     <>
       <SEO
-        title="Online Art Classes & Studio Masterclasses (Upcoming Waitlist) — HUNAR"
-        description="Join the early access waitlist for HUNAR Creative Studio's upcoming online fine art masterclasses. In-depth mentorship in traditional oil painting, raw pigments, and editorial design."
+        title="Online Art Classes & Masterclasses Waitlist | HUNAR Studio"
+        description="Join the waitlist for HUNAR Creative Studio's upcoming online fine art masterclasses featuring live oil painting mentorship, raw pigments, and design."
         canonicalUrl="/art-classes"
         schema={classesSchema}
       />
@@ -83,6 +84,8 @@ export default function ArtClasses() {
                 <img
                   src="/portfolio/portraits/bearded-man-studio-easel-portrait.webp"
                   alt="Fine art oil portrait painting on easel in HUNAR studio atelier"
+                  width="730"
+                  height="1600"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -117,6 +120,7 @@ export default function ArtClasses() {
                     <img
                       src={m.image}
                       alt={m.alt || m.title}
+                      {...getImageSize(m.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"

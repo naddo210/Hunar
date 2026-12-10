@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'commercial-glass-painting',
@@ -77,8 +78,8 @@ export default function MuralsService() {
   return (
     <>
       <SEO
-        title="Murals, Interior Art & Commercial Projects — Architectural Installations | HUNAR"
-        description="Hand-painted architectural wall murals, commercial glass painting, stage designs, and spatial art features by HUNAR Creative Studio."
+        title="Wall Murals, Glass Painting & Commercial Art Mumbai | HUNAR"
+        description="Hand-painted architectural wall murals, commercial storefront glass painting, restaurant art, and theatrical stage sets in Mumbai by HUNAR Creative Studio."
         canonicalUrl="/services/murals-commercial-art"
         schema={serviceSchema}
       />
@@ -101,7 +102,7 @@ export default function MuralsService() {
                 Murals, Interior Art & Commercial Projects
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For homeowners, cafes, offices, restaurants, hotels and designers. Artwork and creative installations designed for physical spaces, events and business environments, marrying mineral pigments with structural engineering.
+                For homeowners, cafes, restaurants, offices, retail storefronts, and interior designers across Mumbai. Hand-painted wall murals, commercial glass painting, and bespoke theatrical stage installations crafted for enduring spatial impact.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -125,6 +126,7 @@ export default function MuralsService() {
                 <img
                   src="/portfolio/murals/staircase-monstera-botanical-mural.webp"
                   alt="Interior wall mural painting of tropical monstera leaves along a wooden staircase"
+                  {...getImageSize('/portfolio/murals/staircase-monstera-botanical-mural.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -159,6 +161,7 @@ export default function MuralsService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

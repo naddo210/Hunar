@@ -6,6 +6,7 @@ import { buildServiceSchema } from '../../constants/studioContact';
 import EnquiryForm from '../../components/EnquiryForm';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight, ExternalLink, Github, Globe, Sparkles } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'business-websites',
@@ -126,8 +127,8 @@ export default function WebsiteService() {
   return (
     <>
       <SEO
-        title="Website Design & Development — Custom MERN Full-Stack Platforms | HUNAR"
-        description="Bespoke website design and full-stack development by HUNAR Creative Studio. Business websites, portfolios, ecommerce stores, and high-converting landing pages."
+        title="Website Design & MERN Development Mumbai | HUNAR Studio"
+        description="Custom website design and MERN full-stack web development in Mumbai by HUNAR Creative Studio. Business websites, ecommerce stores, and custom web apps."
         canonicalUrl="/services/website-development"
         schema={serviceSchema}
       />
@@ -151,7 +152,7 @@ export default function WebsiteService() {
                 Website Design & Full-Stack Development
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For businesses, professionals, creators and online sellers. Web experiences designed to present services, build trust and help customers take action, engineered on high-performance architectures (React, Node.js, MongoDB, Express, Tailwind) with sub-second load times and mobile-first responsiveness.
+                For businesses, founders, hospitality brands, and creators in Mumbai and worldwide. Custom React and MERN stack websites engineered to present services, earn trust, and convert visitors with fast load speeds and responsive craft.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -175,6 +176,7 @@ export default function WebsiteService() {
                 <img
                   src="/portfolio/web-design/the-nadeems-gourmet-ordering-web.webp"
                   alt="The Nadeems Gourmet Restaurant Website & Food Ordering Platform"
+                  {...getImageSize('/portfolio/web-design/the-nadeems-gourmet-ordering-web.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -216,6 +218,7 @@ export default function WebsiteService() {
                     <img
                       src={proj.image}
                       alt={proj.alt}
+                      {...getImageSize(proj.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -323,6 +326,7 @@ export default function WebsiteService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

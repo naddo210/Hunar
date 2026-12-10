@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AgencyHero from '../components/AgencyHero';
 import { SITE_URL } from '../constants/studioContact';
+import { getImageSize } from '../data/imageDimensions';
 import { 
   ArrowUpRight, 
   Search, 
@@ -238,8 +239,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="HUNAR Creative Studio — Fine Art, Branding, Glass Painting, Resin & Stage Design"
-        description="HUNAR is an interdisciplinary creative atelier crafting bespoke fine art, luxury brand identity, commercial glass painting, resin art, theatrical stages, and digital engineering. 95+ authentic works."
+        title="HUNAR Creative Studio Mumbai — Art, Branding & Web Design"
+        description="HUNAR Creative Studio in Mumbai offers custom artwork, branding, commercial glass painting, architectural murals, resin art, and full-stack web development."
         canonicalUrl="/"
         schema={homeSchema}
       />
@@ -361,6 +362,7 @@ export default function Home() {
                     <img
                       src={service.image}
                       alt={service.alt}
+                      {...getImageSize(service.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -470,6 +472,7 @@ export default function Home() {
                     <img
                       src={item.image}
                       alt={item.alt}
+                      {...getImageSize(item.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -533,6 +536,7 @@ export default function Home() {
                     <img
                       src={work.image}
                       alt={work.alt}
+                      {...getImageSize(work.image)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

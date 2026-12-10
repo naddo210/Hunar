@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'tote-bags-apparel',
@@ -51,8 +52,8 @@ export default function CreativeProductsService() {
   return (
     <>
       <SEO
-        title="Creative Products & Digital Assets — Merchandise, Templates & Goods | HUNAR"
-        description="Bespoke physical products, custom printed tote bags, ceramic deskware, pitch decks, and licensed digital artwork curated by HUNAR Creative Studio."
+        title="Creative Products, Packaging & Digital Assets | HUNAR"
+        description="Bespoke physical merchandise, custom tote bags, pitch decks, packaging illustrations, and licensed artwork by HUNAR Creative Studio in Mumbai."
         canonicalUrl="/services/creative-products"
         schema={serviceSchema}
       />
@@ -99,6 +100,7 @@ export default function CreativeProductsService() {
                 <img
                   src="/portfolio/installations/creative-tree-of-knowledge-sculpture.webp"
                   alt="Colorful artistic tree sculpture featuring branches with camera, typography letters, and art tools"
+                  {...getImageSize('/portfolio/installations/creative-tree-of-knowledge-sculpture.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -133,6 +135,7 @@ export default function CreativeProductsService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

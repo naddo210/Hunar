@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAttribution } from '../context/AttributionContext';
 import { apiUrl, parseApiResponse } from '../utils/api';
+import { trackEvent } from '../utils/analytics';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 const SERVICE_OPTIONS = [
@@ -129,6 +130,11 @@ export default function EnquiryForm({
       setStatus('success');
       setLeadNumber(data.leadNumber || '');
       setResponseMessage(data.message || 'Your inquiry has been received. Our studio will connect with you shortly.');
+      trackEvent('generate_lead', {
+        form_id: formId,
+        service_interest: defaultService || 'general',
+        lead_number: data.leadNumber || undefined,
+      });
     } catch (err) {
       setStatus('error');
       setResponseMessage(err.message || 'A network error occurred. Please try again.');

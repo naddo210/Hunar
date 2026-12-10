@@ -4,7 +4,8 @@ import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { SITE_URL } from '../constants/studioContact';
 import { DIVISIONS, SUB_SERVICES } from '../data/servicesCatalogue';
-import { ArrowUpRight, Search, Sparkles, Check } from 'lucide-react';
+import { getImageSize } from '../data/imageDimensions';
+import { ArrowUpRight, Search, Sparkles } from 'lucide-react';
 
 const SPECIALIST_SERVICES = [
   {
@@ -109,8 +110,8 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Creative Service Divisions & Atelier Capabilities — 56 Offerings | HUNAR"
-        description="Explore the complete creative catalogue of HUNAR Creative Studio: Custom Art, Resin Art, Commercial Glass Painting, Brand Identity, Web Platforms, Stage Sets, and Digital Assets."
+        title="Creative Services & Capabilities in Mumbai | HUNAR Studio"
+        description="Explore 7 divisions and 56 services by HUNAR Mumbai: branding, custom portraits, commercial murals, glass painting, resin art, stage design, and web development."
         canonicalUrl="/services"
         schema={servicesSchema}
       />
@@ -222,6 +223,7 @@ export default function Services() {
                       <img
                         src={s.image}
                         alt={s.alt}
+                        {...getImageSize(s.image)}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -278,6 +280,7 @@ export default function Services() {
                   <img
                     src={division.heroImage}
                     alt={division.title}
+                    {...getImageSize(division.heroImage)}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

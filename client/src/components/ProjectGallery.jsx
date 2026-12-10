@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getImageSize } from '../data/imageDimensions';
 import { Eye, X } from 'lucide-react';
 
 export default function ProjectGallery({ images = [], title = 'Selected Work & Concept Studies' }) {
@@ -30,6 +31,7 @@ export default function ProjectGallery({ images = [], title = 'Selected Work & C
                 <img
                   src={img.url}
                   alt={img.alt || img.caption || 'Artistic commission work'}
+                  {...getImageSize(img.url)}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -76,6 +78,7 @@ export default function ProjectGallery({ images = [], title = 'Selected Work & C
               <img
                 src={activeImage.url}
                 alt={activeImage.alt || activeImage.caption || 'Expanded project view'}
+                {...getImageSize(activeImage.url)}
                 decoding="async"
                 className="max-h-[80vh] w-auto object-contain"
               />

@@ -34,7 +34,12 @@ export function buildServiceSchema({ serviceType, description }) {
       name: STUDIO_CONTACT.studioName,
       url: SITE_URL,
     },
-    areaServed: 'Worldwide',
+    areaServed: [
+      { '@type': 'City', name: 'Mumbai' },
+      { '@type': 'AdministrativeArea', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+      'Worldwide',
+    ],
     description,
   };
 }

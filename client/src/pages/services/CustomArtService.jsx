@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'calligraphy-services',
@@ -74,8 +75,8 @@ export default function CustomArtService() {
   return (
     <>
       <SEO
-        title="Custom Art & Commissions — Original Paintings & Portraits | HUNAR"
-        description="Commission bespoke artwork, hand-painted portraits, oil paintings, and charcoal drawings from HUNAR Creative Studio. Genuine craftsmanship on archival linen."
+        title="Custom Art & Portrait Commissions Mumbai | HUNAR Studio"
+        description="Commission bespoke oil portraits, pencil charcoal drawings, custom paintings, and Devanagari calligraphy from HUNAR Creative Studio in Mumbai, India."
         canonicalUrl="/services/custom-art"
         schema={serviceSchema}
       />
@@ -98,7 +99,7 @@ export default function CustomArtService() {
                 Custom Art & Commissions
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For individuals, gift buyers, and collectors. Made-to-order artwork created around your vision, references, or architectural space. Every piece is composed with raw mineral pigments, oil mediums, and archival patience.
+                For collectors, individuals, and gift patrons in Mumbai and across India. Made-to-order artwork created around your vision, references, or interior space using raw mineral pigments, oil mediums, charcoal, and archival patience.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -122,6 +123,7 @@ export default function CustomArtService() {
                 <img
                   src="/portfolio/portraits/elderly-couple-traditional-oil-portrait.webp"
                   alt="Hand-painted oil portrait of an Indian couple in traditional attire on primed canvas"
+                  {...getImageSize('/portfolio/portraits/elderly-couple-traditional-oil-portrait.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -156,6 +158,7 @@ export default function CustomArtService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { ArrowLeft, Compass, Home } from 'lucide-react';
+import { Compass, Home } from 'lucide-react';
 
 export default function NotFound() {
   return (

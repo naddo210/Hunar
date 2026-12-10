@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { STUDIO_CONTACT } from '../constants/studioContact';
+import { trackEvent } from '../utils/analytics';
 import { Mail, Phone, MapPin, Lock, MessageCircle, Instagram, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
@@ -26,6 +27,7 @@ export default function Footer() {
             <div className="pt-2 flex flex-col space-y-2 text-xs text-cream/80">
               <a
                 href={`mailto:${STUDIO_CONTACT.email}`}
+                onClick={() => trackEvent('contact_click', { channel: 'email', location: 'footer' })}
                 className="inline-flex items-center gap-2 hover:text-beige transition w-fit"
               >
                 <Mail className="w-3.5 h-3.5 text-beige" />
@@ -33,6 +35,7 @@ export default function Footer() {
               </a>
               <a
                 href={STUDIO_CONTACT.phoneHref}
+                onClick={() => trackEvent('contact_click', { channel: 'phone', location: 'footer' })}
                 className="inline-flex items-center gap-2 hover:text-beige transition w-fit"
               >
                 <Phone className="w-3.5 h-3.5 text-beige" />
@@ -42,6 +45,7 @@ export default function Footer() {
                 href={STUDIO_CONTACT.whatsappChatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('contact_click', { channel: 'whatsapp', location: 'footer' })}
                 className="inline-flex items-center gap-2 hover:text-beige transition w-fit"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-beige" />
@@ -67,9 +71,9 @@ export default function Footer() {
 
           {/* Service Divisions */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
+            <p className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
               Service Divisions
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-cream/80 font-light">
               <li>
                 <Link to="/services/custom-art" className="hover:text-white transition">
@@ -111,9 +115,9 @@ export default function Footer() {
 
           {/* Specialist Offerings */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
+            <p className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
               Specialist Offerings
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-cream/80 font-light">
               <li>
                 <Link to="/services/custom-art/calligraphy-services" className="hover:text-white transition">
@@ -150,9 +154,9 @@ export default function Footer() {
 
           {/* Atelier & Governance */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
+            <p className="text-xs uppercase tracking-widest text-beige font-semibold mb-4">
               Atelier & Info
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs text-cream/80 font-light">
               <li>
                 <Link to="/about" className="hover:text-white transition">

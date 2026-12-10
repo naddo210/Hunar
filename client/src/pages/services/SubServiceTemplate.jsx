@@ -6,6 +6,7 @@ import { buildServiceSchema } from '../../constants/studioContact';
 import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { DIVISIONS, SUB_SERVICES } from '../../data/servicesCatalogue';
+import { getImageSize } from '../../data/imageDimensions';
 import { Check, Plus, Minus, ArrowUpRight, ArrowLeft } from 'lucide-react';
 
 const PROCESS_STAGES = [
@@ -108,6 +109,7 @@ export default function SubServiceTemplate() {
                 <img
                   src={serviceData.heroImage}
                   alt={`${serviceData.title} demonstration work`}
+                  {...getImageSize(serviceData.heroImage)}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"

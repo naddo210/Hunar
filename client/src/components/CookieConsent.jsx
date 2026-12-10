@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAttribution } from '../context/AttributionContext';
-import { ShieldCheck, Settings, X, Check } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function CookieConsent() {
   const { cookieConsent, updateConsent } = useAttribution();
@@ -46,7 +46,7 @@ export default function CookieConsent() {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="font-serif text-lg text-emerald font-medium">Privacy & Curation Preferences</h4>
+            <p className="font-serif text-lg text-emerald font-medium">Privacy & Curation Preferences</p>
             <p className="text-sm text-charcoal/80 max-w-2xl mt-0.5 leading-relaxed">
               We use essential cookies to maintain studio security and integrity. With your permission, we also use analytical and attribution cookies to understand how collectors and clients discover our creative works.
             </p>

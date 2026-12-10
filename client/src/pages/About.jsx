@@ -2,8 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { getImageSize } from '../data/imageDimensions';
 import { SITE_URL } from '../constants/studioContact';
-import { ArrowUpRight, Compass, Sparkles, Shield, HeartHandshake } from 'lucide-react';
+import { ArrowUpRight, Compass, Shield, HeartHandshake } from 'lucide-react';
 
 export default function About() {
   const aboutSchema = {
@@ -18,7 +19,7 @@ export default function About() {
     <>
       <SEO
         title="About Us — Philosophy & Atelier Craftsmanship | HUNAR"
-        description="Discover the philosophy, artistic craftsmanship, and cross-disciplinary expertise driving HUNAR Creative Studio. From tactile canvas to digital architecture."
+        description="Discover the Mumbai creative studio philosophy, tactile craftsmanship, and cross-disciplinary team uniting fine art, branding, and web development at HUNAR."
         canonicalUrl="/about"
         schema={aboutSchema}
       />
@@ -47,6 +48,7 @@ export default function About() {
                 <img
                   src="/portfolio/portraits/bearded-man-studio-easel-portrait.webp"
                   alt="Fine art oil portrait painting on easel in HUNAR studio atelier"
+                  {...getImageSize('/portfolio/portraits/bearded-man-studio-easel-portrait.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"

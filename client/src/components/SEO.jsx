@@ -18,6 +18,11 @@ export default function SEO({
     : (typeof window !== 'undefined' ? `${siteUrl}${window.location.pathname}` : `${siteUrl}/`);
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 
+  const verifiedSameAs = [
+    import.meta.env.VITE_INSTAGRAM_URL,
+    import.meta.env.VITE_LINKEDIN_URL,
+  ].filter(Boolean);
+
   const defaultOrgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -32,11 +37,14 @@ export default function SEO({
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    description: 'Premier creative atelier in Mumbai offering bespoke artwork, brand design, web development, and architectural murals.',
-    sameAs: [
-      STUDIO_CONTACT.instagramUrl,
-      'https://linkedin.com/company/hunar-creative-studio',
+    areaServed: [
+      { '@type': 'City', name: 'Mumbai' },
+      { '@type': 'AdministrativeArea', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
     ],
+    description:
+      'Creative studio in Mumbai offering branding, commercial glass painting, architectural wall murals, bespoke fine art commissions, and MERN website development.',
+    ...(verifiedSameAs.length > 0 ? { sameAs: verifiedSameAs } : {}),
   };
 
   return (

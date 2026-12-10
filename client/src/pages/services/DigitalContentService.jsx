@@ -7,6 +7,7 @@ import EnquiryForm from '../../components/EnquiryForm';
 import ProjectGallery from '../../components/ProjectGallery';
 import { SUB_SERVICES } from '../../data/servicesCatalogue';
 import { ArrowUpRight } from 'lucide-react';
+import { getImageSize } from '../../data/imageDimensions';
 
 const SUB_KEYS = [
   'social-media-creatives',
@@ -61,8 +62,8 @@ export default function DigitalContentService() {
   return (
     <>
       <SEO
-        title="Digital Content & Motion — Reels, Animated Graphics & Storytelling | HUNAR"
-        description="Dynamic digital content and motion graphics by HUNAR Creative Studio. Logo animation, social video reels, infographics, and interactive digital event assets."
+        title="Digital Content, Motion Graphics & Video Reels | HUNAR"
+        description="Creative digital agency in Mumbai for motion graphics, logo animation, commercial social reels, campaign concepts, and interactive visual storytelling."
         canonicalUrl="/services/digital-content"
         schema={serviceSchema}
       />
@@ -85,7 +86,7 @@ export default function DigitalContentService() {
                 Digital Content & Motion
               </h1>
               <p className="mt-6 text-base sm:text-lg text-charcoal/80 leading-relaxed font-light max-w-2xl">
-                For brands, creators and marketing teams. Digital creative assets and motion design that help brands communicate clearly and consistently across online channels, combining 3D concept visualization with rhythmic animation.
+                For Mumbai brands, creators, and marketing teams. Digital creative assets, social reels, and motion graphics designed to help businesses communicate clearly across online channels with 3D visualization and kinetic storytelling.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -109,6 +110,7 @@ export default function DigitalContentService() {
                 <img
                   src="/portfolio/web-design/greek-automata-techfest-website.webp"
                   alt="Greek Automata interactive tech festival platform with glowing circuit graphics"
+                  {...getImageSize('/portfolio/web-design/greek-automata-techfest-website.webp')}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -143,6 +145,7 @@ export default function DigitalContentService() {
                     <img
                       src={sub.heroImage}
                       alt={sub.title}
+                      {...getImageSize(sub.heroImage)}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

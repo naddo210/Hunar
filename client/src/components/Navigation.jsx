@@ -7,10 +7,6 @@ import {
   ChevronRight, 
   ArrowUpRight, 
   Sparkles, 
-  Palette, 
-  Paintbrush, 
-  Layers, 
-  Calendar, 
   Phone, 
   Mail, 
   Lock,
@@ -19,6 +15,7 @@ import {
 } from 'lucide-react';
 import { DIVISIONS } from '../data/servicesCatalogue';
 import { STUDIO_CONTACT } from '../constants/studioContact';
+import { trackEvent } from '../utils/analytics';
 
 const SPECIALIST_SERVICES = [
   { label: 'Commercial Glass Painting', path: '/services/murals-commercial-art/commercial-glass-painting', tag: 'Storefront & Facades' },
@@ -402,18 +399,18 @@ export default function Navigation() {
             <div className="pt-2 text-xs text-charcoal/70 space-y-2 border-t border-beige/60">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-olive flex-shrink-0" />
-                <a href={`mailto:${STUDIO_CONTACT.email}`} onClick={closeMobile} className="hover:text-emerald">{STUDIO_CONTACT.email}</a>
+                <a href={`mailto:${STUDIO_CONTACT.email}`} onClick={() => { trackEvent('contact_click', { channel: 'email', location: 'mobile_nav' }); closeMobile(); }} className="hover:text-emerald">{STUDIO_CONTACT.email}</a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-olive flex-shrink-0" />
-                <a href={STUDIO_CONTACT.phoneHref} onClick={closeMobile} className="hover:text-emerald">{STUDIO_CONTACT.phoneDisplay}</a>
+                <a href={STUDIO_CONTACT.phoneHref} onClick={() => { trackEvent('contact_click', { channel: 'phone', location: 'mobile_nav' }); closeMobile(); }} className="hover:text-emerald">{STUDIO_CONTACT.phoneDisplay}</a>
               </div>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <a
                   href={STUDIO_CONTACT.whatsappChatUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={closeMobile}
+                  onClick={() => { trackEvent('contact_click', { channel: 'whatsapp', location: 'mobile_nav' }); closeMobile(); }}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald/10 text-emerald hover:bg-emerald hover:text-cream rounded font-medium text-[11px] transition"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />

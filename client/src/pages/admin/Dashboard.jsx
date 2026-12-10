@@ -4,22 +4,13 @@ import { useAuth } from '../../context/AuthContext';
 import { apiUrl, parseApiResponse } from '../../utils/api';
 import SEO from '../../components/SEO';
 import {
-  Users,
   Search,
-  Filter,
   Download,
   LogOut,
   Calendar,
-  CheckCircle,
-  Clock,
-  Briefcase,
   AlertCircle,
   X,
   Send,
-  MessageSquare,
-  Sparkles,
-  Layers,
-  ChevronRight,
   RefreshCw,
   KeyRound,
   CheckCircle2,
@@ -273,9 +264,16 @@ export default function AdminDashboard() {
 
   if (authLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-cream">
-        <p className="text-sm font-serif text-emerald">Verifying credentials...</p>
-      </div>
+      <>
+        <SEO
+          title="CRM & Lead Management — HUNAR Studio Admin"
+          description="Protected administrative CRM dashboard for HUNAR Creative Studio."
+          noindex
+        />
+        <div className="min-h-screen flex items-center justify-center bg-cream">
+          <p className="text-sm font-serif text-emerald">Verifying credentials...</p>
+        </div>
+      </>
     );
   }
 

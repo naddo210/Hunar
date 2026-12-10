@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import EnquiryForm from '../components/EnquiryForm';
 import { SITE_URL, STUDIO_CONTACT } from '../constants/studioContact';
 import { Mail, Phone, MapPin, Clock, MessageCircle, Instagram, ArrowUpRight } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 export default function Contact() {
   const contactSchema = {
@@ -23,15 +24,19 @@ export default function Contact() {
         addressRegion: 'Maharashtra',
         addressCountry: 'IN',
       },
-      sameAs: [STUDIO_CONTACT.instagramUrl],
+      areaServed: [
+        { '@type': 'City', name: 'Mumbai' },
+        { '@type': 'AdministrativeArea', name: 'Maharashtra' },
+        { '@type': 'Country', name: 'India' },
+      ],
     },
   };
 
   return (
     <>
       <SEO
-        title="Contact Atelier & Project Inquiries — HUNAR Creative Studio"
-        description="Connect with the creative directors at HUNAR Creative Studio. Initiate an artwork commission, discuss brand identity design, or schedule a studio visit."
+        title="Contact Atelier & Project Inquiries | HUNAR Studio Mumbai"
+        description="Connect with HUNAR Creative Studio in Mumbai to commission custom art, commercial murals, glass painting, brand identity, or full-stack web development."
         canonicalUrl="/contact"
         schema={contactSchema}
       />
@@ -83,6 +88,7 @@ export default function Contact() {
                     <Mail className="w-4 h-4 text-olive flex-shrink-0" />
                     <a
                       href={`mailto:${STUDIO_CONTACT.email}`}
+                      onClick={() => trackEvent('contact_click', { channel: 'email', location: 'contact_page' })}
                       className="text-charcoal/80 hover:text-emerald transition font-medium text-xs sm:text-sm"
                     >
                       {STUDIO_CONTACT.email}
@@ -93,6 +99,7 @@ export default function Contact() {
                     <Phone className="w-4 h-4 text-olive flex-shrink-0" />
                     <a
                       href={STUDIO_CONTACT.phoneHref}
+                      onClick={() => trackEvent('contact_click', { channel: 'phone', location: 'contact_page' })}
                       className="text-charcoal/80 hover:text-emerald transition font-medium text-xs sm:text-sm"
                     >
                       {STUDIO_CONTACT.phoneDisplay}
@@ -105,6 +112,7 @@ export default function Contact() {
                       href={STUDIO_CONTACT.whatsappChatUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('contact_click', { channel: 'whatsapp', location: 'contact_page_link' })}
                       className="inline-flex items-center gap-1.5 text-emerald hover:text-olive transition font-medium text-xs sm:text-sm"
                     >
                       <span>WhatsApp · {STUDIO_CONTACT.phoneDisplay}</span>
@@ -137,6 +145,7 @@ export default function Contact() {
                     href={STUDIO_CONTACT.whatsappChatUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('contact_click', { channel: 'whatsapp', location: 'contact_page_cta' })}
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-emerald hover:bg-emerald-dark text-cream text-xs uppercase tracking-widest font-semibold rounded transition shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4 text-beige" />
